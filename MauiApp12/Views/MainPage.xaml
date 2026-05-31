@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewModels="clr-namespace:MauiApp12.ViewModels"
+    x:Class="MauiApp12.Views.MainPage">
+
+    <ContentPage.BindingContext>
+        <viewModels:MainViewModel/>
+    </ContentPage.BindingContext>
+
+    <VerticalStackLayout Padding="20">
+
+        <CollectionView
+            ItemsSource="{Binding TodoItems}"
+            SelectedItem="{Binding SelectedItem}"
+            SelectionMode="Single">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <Frame
+                        Margin="5"
+                        Padding="10">
+
+                        <VerticalStackLayout>
+
+                            <HorizontalStackLayout>
+
+                                <CheckBox
+                                    IsChecked="{Binding IsDone}" />
+
+                                <Label
+                                    Margin="10,0"
+                                    FontAttributes="Bold"
+                                    Text="{Binding Title}" />
+
+                            </HorizontalStackLayout>
+
+                            <Label
+                                FontSize="12"
+                                Text="{Binding DueDate, StringFormat='Срок: {0:dd.MM.yyyy}'}" />
+
+                            <Label
+                                FontSize="12"
+                                Text="{Binding Description}" />
+
+                        </VerticalStackLayout>
+
+                    </Frame>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+        <HorizontalStackLayout
+            Margin="0,20,0,0"
+            Spacing="10">
+
+            <Button
+                Text="Добавить"
+                Command="{Binding AddCommand}"
+                BackgroundColor="#512BD4"
+                TextColor="White" />
+
+            <Button
+                Text="Изменить"
+                Command="{Binding EditCommand}" />
+
+            <Button
+                Text="Удалить"
+                Command="{Binding DeleteCommand}" />
+
+        </HorizontalStackLayout>
+
+    </VerticalStackLayout>
+
+</ContentPage>
